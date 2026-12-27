@@ -17,7 +17,7 @@ dependencies = [
     "psycopg2-binary==2.9.9",
     "pydantic==2.6.3",
     "pydantic-settings==2.2.1",
-    "python-dotenv==1.0.1",
+    "python-dotenv==1.2.2",
     # NOTE: python-jose has an unpatched CVE (algorithm confusion with ECDSA keys).
     # Migration to authlib or python-jwt is recommended for production use.
     "python-jose[cryptography]==3.5.0",
