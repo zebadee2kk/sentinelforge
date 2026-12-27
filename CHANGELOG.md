@@ -8,7 +8,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 ### Security
 - The API container now installs fastapi 0.115.5. `services/api/requirements.txt` still pinned 0.110.0, so the earlier fix in `pyproject.toml` never reached the image.
-- python-jose 3.5.0, python-multipart 0.0.31 and ecdsa 0.19.2 or later.
+- python-multipart 0.0.31.
+- Removed python-jose and ecdsa. Nothing used them, and both have security flaws that no release fixes (CVE-2026-85394 and CVE-2024-23342).
+- The README now warns that the API has no authentication and must stay off every network.
 
 ## [0.1.0] — 2026-03-07
 ### Added

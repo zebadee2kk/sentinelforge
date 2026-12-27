@@ -18,17 +18,10 @@ dependencies = [
     "pydantic==2.6.3",
     "pydantic-settings==2.2.1",
     "python-dotenv==1.0.1",
-    # NOTE: python-jose has an unpatched CVE (algorithm confusion with ECDSA keys).
-    # Migration to authlib or python-jwt is recommended for production use.
-    "python-jose[cryptography]==3.5.0",
     "python-multipart==0.0.31",
     "redis==5.0.2",
     "sqlalchemy==2.0.28",
     "structlog==24.1.0",
     # Upgraded from 0.27.1 to be compatible with fastapi 0.115.x
     "uvicorn[standard]==0.30.6",
-    # Needed by python-jose. 0.19.2 fixes a DER parsing denial of service (CVE-2026-33936).
-    # No release fixes the Minerva timing attack (CVE-2024-23342), and upstream plans none.
-    # It affects signing, key generation and ECDH, so do not use this package for those.
-    "ecdsa>=0.19.2",
 ]
