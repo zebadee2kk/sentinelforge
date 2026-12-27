@@ -1,6 +1,6 @@
 # Core Framework
-fastapi==0.110.0
-uvicorn[standard]==0.27.1
+fastapi==0.115.5
+uvicorn[standard]==0.30.6
 pydantic==2.6.3
 pydantic-settings==2.2.1
 
@@ -17,8 +17,10 @@ redis==5.0.2
 minio==7.2.5
 
 # Auth
-python-jose[cryptography]==3.3.0
-python-multipart==0.0.22
+python-jose[cryptography]==3.5.0
+python-multipart==0.0.31
+# Pinned explicitly for the Minerva timing attack (CVE-2024-31497)
+ecdsa>=0.19.2
 passlib[bcrypt]==1.7.4
 httpx==0.27.0
 
