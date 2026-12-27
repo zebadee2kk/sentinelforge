@@ -20,9 +20,6 @@ async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     logger.info("Starting SentinelForge API", version=settings.VERSION)
     
-    # Initialize telemetry
-    setup_telemetry()
-    
     # Create database tables (in production, use Alembic migrations)
     # async with engine.begin() as conn:
     #     await conn.run_sync(Base.metadata.create_all)
@@ -53,6 +50,9 @@ app.add_middleware(
 
 # Prometheus metrics
 Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+
+# Tracing (off unless OTEL_ENABLED=true)
+setup_telemetry(app, engine)
 
 # API Routes
 app.include_router(health.router, tags=["health"])
