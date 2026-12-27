@@ -7,7 +7,7 @@
 ![Status](https://img.shields.io/badge/status-active_development-blue.svg)
 
 > [!WARNING]
-> **The API has no authentication. Keep it off every network.** The login routes are placeholders, so anyone who can reach the API can use all of it. `infra/docker-compose.yml` publishes port 8000 on every network interface and also routes `api.<your domain>` to the API through Traefik. Before you start that stack, change the port to `127.0.0.1:8000:8000` and remove the API's `traefik.*` labels. See [#14](https://github.com/zebadee2kk/sentinelforge/issues/14).
+> **The API has no authentication. Keep it off every network.** The login routes are placeholders, so anyone who can reach the API can use all of it. `infra/docker-compose.yml` publishes it on `127.0.0.1` only and gives it no Traefik route. Do not change either until login is built. See [#14](https://github.com/zebadee2kk/sentinelforge/issues/14).
 
 ---
 

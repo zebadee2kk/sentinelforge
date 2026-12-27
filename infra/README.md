@@ -197,17 +197,19 @@ docker-compose ps
 
 ## Service Endpoints
 
-| Service | Internal Port | External URL |
+Only Traefik's ports 80 and 443 face the network. Every other published port is bound to `127.0.0.1`, so it can be reached only from the host itself. From another computer, use an SSH tunnel, for example `ssh -L 9090:127.0.0.1:9090 <host>`. The API, Prometheus, Loki and Tempo have no login, so do not publish them or give them a Traefik route.
+
+| Service | Internal Port | URL |
 |---------|--------------|-------------|
-| Traefik Dashboard | 8080 | http://localhost:8080 |
+| Traefik Dashboard | 8080 | http://localhost:8080 (host only) |
 | Authentik | 9000 | https://auth.{DOMAIN} |
-| SentinelForge API | 8000 | https://api.{DOMAIN} |
+| SentinelForge API | 8000 | http://localhost:8000 (host only) |
 | Grafana | 3000 | https://grafana.{DOMAIN} |
-| Prometheus | 9090 | https://prometheus.{DOMAIN} |
+| Prometheus | 9090 | http://localhost:9090 (host only) |
 | MinIO Console | 9001 | https://minio.{DOMAIN} |
-| Postgres | 5432 | localhost:5432 |
-| Loki | 3100 | (internal) |
-| Tempo | 3200 | (internal) |
+| Postgres | 5432 | localhost:5432 (host only) |
+| Loki | 3100 | http://localhost:3100 (host only) |
+| Tempo | 3200, 4317, 4318 | http://localhost:3200 (host only) |
 | Redis | 6379 | (internal) |
 
 ## Security Checklist
