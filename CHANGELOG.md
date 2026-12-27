@@ -11,6 +11,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - python-multipart 0.0.31.
 - Removed python-jose and ecdsa. Nothing used them, and both have security flaws that no release fixes (CVE-2026-85394 and CVE-2024-23342).
 - The README now warns that the API has no authentication and must stay off every network.
+- Compose publishes every port except Traefik's 80 and 443 on `127.0.0.1` only. The API and Prometheus no longer have a Traefik route, because neither has a login.
 
 ## [0.1.0] — 2026-03-07
 ### Added

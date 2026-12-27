@@ -37,10 +37,12 @@ services:
       - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}
       - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
       - --log.level=INFO
+    # Only 80 and 443 face the network. Every other port in this file is bound to
+    # 127.0.0.1, because Docker can bypass the host firewall for published ports.
     ports:
       - "80:80"
       - "443:443"
-      - "8080:8080"  # Traefik dashboard
+      - "127.0.0.1:8080:8080"  # Traefik dashboard
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./traefik/letsencrypt:/letsencrypt
@@ -154,7 +156,7 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sentinelforge"]
       interval: 10s
@@ -174,8 +176,8 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 30s
@@ -222,12 +224,8 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "9090:9090"
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.prometheus.rule=Host(`prometheus.${DOMAIN}`)"
-      - "traefik.http.routers.prometheus.entrypoints=websecure"
-      - "traefik.http.routers.prometheus.tls.certresolver=letsencrypt"
+      - "127.0.0.1:9090:9090"
+    # No Traefik route: Prometheus has no login.
 
   loki:
     image: grafana/loki:2.9.6
@@ -240,7 +238,7 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "3100:3100"
+      - "127.0.0.1:3100:3100"
 
   tempo:
     image: grafana/tempo:2.4.1
@@ -253,9 +251,9 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "3200:3200"   # Tempo HTTP
-      - "4317:4317"   # OTLP gRPC
-      - "4318:4318"   # OTLP HTTP
+      - "127.0.0.1:3200:3200"   # Tempo HTTP
+      - "127.0.0.1:4317:4317"   # OTLP gRPC
+      - "127.0.0.1:4318:4318"   # OTLP HTTP
 
   grafana:
     image: grafana/grafana:10.4.1
@@ -280,7 +278,7 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - prometheus
       - loki
@@ -316,7 +314,7 @@ services:
     networks:
       - sentinelforge
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -324,12 +322,7 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.api.rule=Host(`api.${DOMAIN}`)"
-      - "traefik.http.routers.api.entrypoints=websecure"
-      - "traefik.http.routers.api.tls.certresolver=letsencrypt"
-      - "traefik.http.services.api.loadbalancer.server.port=8000"
+    # No Traefik route: this service has no login (#14).
 
   # Placeholder for Phase 2+
   # orchestrator:
