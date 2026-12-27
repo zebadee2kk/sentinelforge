@@ -307,6 +307,7 @@ services:
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
       AUTHENTIK_URL: http://authentik-server:9000
       AUTHENTIK_TOKEN: ${AUTHENTIK_BOOTSTRAP_TOKEN}
+      OTEL_ENABLED: ${OTEL_ENABLED:-false}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4317
       LOG_LEVEL: INFO
     volumes:

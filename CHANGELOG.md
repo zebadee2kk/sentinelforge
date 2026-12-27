@@ -13,6 +13,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The README now warns that the API has no authentication and must stay off every network.
 - Compose publishes every port except Traefik's 80 and 443 on `127.0.0.1` only. The API and Prometheus no longer have a Traefik route, because neither has a login.
 
+### Fixed
+- `OTEL_ENABLED=true` now traces requests, database queries and Redis commands. Setup failed before, and the API carried on with only a warning. Telemetry stays off by default.
+
 ## [0.1.0] — 2026-03-07
 ### Added
 - Initial SentinelForge architecture and core project structure
